@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth motion-reduce:scroll-auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roger Farias, desenvolvedor web</title>
+    <meta
+      name="description"
+      content="Portfólio de Roger Farias: front-end com React e automação de processos com n8n e IA."
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-paper: #0b1210;
+        --color-ink: #f1ede4;
+        --color-muted: #aab4ae;
+        --color-line: rgb(255 255 255 / 0.12);
+        --color-accent: #d9bd8a;
+        --font-display: "Inter", sans-serif;
+        --font-cursive: "Parisienne", cursive;
+        --font-sans: "Instrument Sans", system-ui, sans-serif;
+      }
+      @layer base {
+        body::after {
+          content: "";
+          position: fixed;
+          inset: 0;
+          z-index: -1;
+          background: radial-gradient(
+            120% 80% at 50% 0%,
+            #1c332b,
+            #0b1210 65%,
+            #070a09
+          );
+        }
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          z-index: 50;
+          pointer-events: none;
+          opacity: 0.09;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+      }
+      @layer components {
+        .glass {
+          border: 1px solid var(--color-line);
+          background: linear-gradient(
+            160deg,
+            rgb(255 255 255 / 0.07),
+            rgb(255 255 255 / 0.015)
+          );
+          box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+        }
+      }
+      @layer base {
+        a:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-20 focus:bg-ink focus:p-3 focus:text-paper"
+      >Pular para o conteúdo</a
+    >
+
+    <header
+      class="glass sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur-md"
+    >
+      <nav
+        aria-label="Principal"
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-4"
+      >
+        <a href="#conteudo" class="font-display text-2xl">Roger Farias</a>
+        <ul class="flex gap-5 text-sm font-medium">
+          <li><a class="hover:text-accent" href="#projetos">Projetos</a></li>
+          <li><a class="hover:text-accent" href="#sobre">Sobre</a></li>
+          <li><a class="hover:text-accent" href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="mx-auto max-w-5xl px-5 py-16 text-center sm:py-24">
+        <h1
+          class="font-display text-[clamp(2rem,1rem+3.25vw,5.25rem)] leading-tight tracking-tight"
+        >
+          <span class="block">
+            Oi, sou
+            <img
+              src="./assets/pfp.jpg"
+              alt=""
+              width="400"
+              height="400"
+              class="inline-block size-[1.2em] rounded-full object-cover align-[-0.25em]"
+            />
+            Roger.
+          </span>
+          <span class="mt-2 block text-balance">
+            <span class="font-cursive text-[1.25em] leading-none">C</span
+            >onstruo interfaces e automações.
+          </span>
+        </h1>
+        <p
+          class="mx-auto mt-6 max-w-[52rem] text-balance text-base leading-relaxed text-muted sm:text-lg"
+        >
+          Desenvolvedor web em formação, estudando na EBAC. Crio projetos
+          práticos com React, TypeScript, n8n e IA, e busco minha primeira
+          oportunidade.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-6">
+          <a
+            href="#projetos"
+            class="rounded-full bg-accent px-7 py-3 font-semibold text-paper transition-opacity hover:opacity-85"
+            >Ver projetos</a
+          >
+          <a
+            href="#contato"
+            class="font-semibold underline underline-offset-8 hover:text-accent"
+            >Falar comigo</a
+          >
+        </div>
+        <p class="mt-8 text-sm text-muted">Aberto a vagas remotas no Brasil.</p>
+      </section>
+
+      <section
+        id="projetos"
+        aria-labelledby="t-projetos"
+        class="scroll-mt-16 border-y border-line py-20"
+      >
+        <div class="mx-auto max-w-6xl px-5">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <h2 id="t-projetos" class="font-display text-5xl">Projetos</h2>
+              <p class="mt-3 text-muted">Em construção, assim como eu.</p>
+            </div>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                data-dir="-1"
+                aria-label="Projeto anterior"
+                class="glass size-11 cursor-pointer rounded-full"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                data-dir="1"
+                aria-label="Próximo projeto"
+                class="glass size-11 cursor-pointer rounded-full"
+              >
+                →
+              </button>
+            </div>
+          </div>
+          <ul
+            id="lista-projetos"
+            tabindex="0"
+            aria-label="Lista de projetos, role na horizontal"
+            class="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-6 motion-reduce:scroll-auto"
+          ></ul>
+        </div>
+      </section>
+
+      <section
+        id="sobre"
+        aria-labelledby="t-sobre"
+        class="mx-auto grid max-w-6xl scroll-mt-16 gap-12 px-5 py-24 md:grid-cols-2"
+      >
+        <div>
+          <h2 id="t-sobre" class="font-display text-5xl">Sobre</h2>
+          <p class="mt-6 max-w-prose text-lg leading-relaxed">
+            Meu foco é front-end e automação de processos: triagem de
+            atendimento, painéis no lugar de planilhas e conexões entre APIs.
+          </p>
+          <p class="mt-4 max-w-prose leading-relaxed text-muted">
+            Gosto de documentar o que construo e de entender o impacto do código
+            na operação.
+          </p>
+          <h3 class="mt-10 font-display text-2xl">Formação</h3>
+          <p class="mt-2 text-muted">
+            Curso de JavaScript na EBAC, em andamento.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl">
+            O que uso nos estudos e projetos
+          </h3>
+          <dl class="mt-4 divide-y divide-line border-y border-line">
+            <div class="py-4">
+              <dt class="font-semibold">Interfaces</dt>
+              <dd class="mt-1 text-muted">
+                HTML, CSS, JavaScript, TypeScript, React
+              </dd>
+            </div>
+            <div class="py-4">
+              <dt class="font-semibold">Automação</dt>
+              <dd class="mt-1 text-muted">n8n, fluxos com IA, webhooks</dd>
+            </div>
+            <div class="py-4">
+              <dt class="font-semibold">Back-end e dados</dt>
+              <dd class="mt-1 text-muted">Node.js, APIs, bancos de dados</dd>
+            </div>
+            <div class="py-4">
+              <dt class="font-semibold">Versionamento</dt>
+              <dd class="mt-1 text-muted">Git e GitHub</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section
+        id="contato"
+        aria-labelledby="t-contato"
+        class="scroll-mt-16 border-t border-line px-5 py-24 text-center"
+      >
+        <h2 id="t-contato" class="font-display text-5xl">Vamos conversar?</h2>
+        <a
+          href="mailto:fariasrog6@gmail.com"
+          class="mt-8 inline-block break-all text-xl font-semibold text-accent underline underline-offset-8 sm:text-3xl"
+          >fariasrog6@gmail.com</a
+        >
+        <ul class="mt-10 flex justify-center gap-8 font-medium">
+          <li>
+            <a
+              class="hover:text-accent"
+              href="https://www.linkedin.com/in/rogfarias-dev/"
+              >LinkedIn</a
+            >
+          </li>
+          <li>
+            <a class="hover:text-accent" href="https://github.com/rogfarias-dev"
+              >GitHub</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="border-t border-line py-6 text-center text-sm text-muted">
+      Roger Farias
+    </footer>
+
+    <script>
+      const projetos = [
+        {
+          nome: "Dumpli",
+          texto:
+            "Link na bio para nutricionistas, com triagem de pacientes por IA. Código privado.",
+          imagem: "",
+          url: "",
+        },
+        {
+          nome: "Duo Quest",
+          texto: "Checklist de casal em formato de missões.",
+          imagem: "",
+          url: "https://github.com/rogfarias-dev/duo-quest",
+        },
+        {
+          nome: "Spell Letter",
+          texto: "Jogo de adivinhar palavras feito em React.",
+          imagem: "",
+          url: "https://github.com/rogfarias-dev/spell-letter",
+        },
+        {
+          nome: "Próximo projeto",
+          texto: "Espaço reservado.",
+          imagem: "",
+          url: "",
+        },
+      ];
+
+      const lista = document.getElementById("lista-projetos");
+      const corte = "[clip-path:polygon(18%_0,100%_0,82%_100%,0_100%)]";
+
+      lista.innerHTML = projetos
+        .map(
+          ({ nome, texto, imagem, url }) => `
+            <li class="w-[72vw] max-w-72 shrink-0 snap-start">
+              <div class="aspect-[10/16] bg-gradient-to-b from-white/35 via-white/10 to-accent/40 p-px ${corte}">
+                <div class="size-full overflow-hidden bg-[#14211d] ${corte}">
+                  ${imagem ? `<img src="${imagem}" alt="Tela do projeto ${nome}" loading="lazy" class="size-full object-cover">` : ""}
+                </div>
+              </div>
+              <h3 class="mt-4 font-display text-2xl">${nome}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-muted">${texto}</p>
+              ${url ? `<a href="${url}" class="mt-3 inline-block text-sm font-semibold text-accent underline underline-offset-4">Ver código<span class="sr-only"> de ${nome}</span></a>` : ""}
+            </li>`,
+        )
+        .join("");
+
+      document.querySelectorAll("[data-dir]").forEach((botao) => {
+        botao.addEventListener("click", () => {
+          lista.scrollBy({
+            left: botao.dataset.dir * lista.firstElementChild.offsetWidth,
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
