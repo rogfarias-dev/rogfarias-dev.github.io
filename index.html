@@ -10,31 +10,21 @@
     />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Parisienne&display=swap"
       rel="stylesheet"
     />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
     <style type="text/tailwindcss">
       @theme {
-        --color-paper: #0b1210;
+        --color-paper: #0c0c0d;
         --color-ink: #f1ede4;
-        --color-muted: #aab4ae;
+        --color-muted: #a9a9ad;
         --color-line: rgb(255 255 255 / 0.12);
         --color-accent: #d9bd8a;
         --font-display: "Inter", sans-serif;
         --font-cursive: "Parisienne", cursive;
-        --font-sans: "Instrument Sans", system-ui, sans-serif;
-
+        --font-sans: system-ui, sans-serif;
         --animate-flutuar: flutuar 6s ease-in-out infinite;
-
         @keyframes flutuar {
           0%,
           100% {
@@ -48,14 +38,17 @@
       @layer base {
         body::after {
           content: "";
-          position: fixed;
-          inset: 0;
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 54rem;
           z-index: -1;
           background: radial-gradient(
-            120% 80% at 50% 0%,
+            120% 100% at 50% 0%,
             #1c332b,
-            #0b1210 65%,
-            #070a09
+            rgb(28 51 43 / 0.35) 55%,
+            transparent 100%
           );
         }
         body::before {
@@ -66,6 +59,10 @@
           pointer-events: none;
           opacity: 0.09;
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        a:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 4px;
         }
       }
       @layer components {
@@ -79,11 +76,17 @@
           box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
         }
       }
-      @layer base {
-        a:focus-visible {
-          outline: 2px solid currentColor;
-          outline-offset: 4px;
-        }
+      :root {
+        color-scheme: dark;
+      }
+      #topo.rolou {
+        background: rgb(12 12 13 / 0.9);
+        border-color: var(--color-line);
+        backdrop-filter: blur(12px);
+      }
+      #lista-projetos {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(255 255 255 / 0.2) transparent;
       }
     </style>
   </head>
@@ -94,14 +97,17 @@
       >Pular para o conteúdo</a
     >
 
-    <header id="topo" class="sticky top-0 z-10 px-3 pt-3">
+    <header
+      id="topo"
+      class="sticky top-0 z-10 border-b border-transparent px-3 py-3 transition-colors duration-300"
+    >
       <nav
         aria-label="Principal"
-        class="glass mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-y-2 rounded-[1.75rem] bg-[#0b1210]/75 py-2 pr-2 pl-5 backdrop-blur-md"
+        class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-y-2 py-2 pr-2 pl-5"
       >
-        <a href="#conteudo" class="font-medium">Roger Farias</a>
+        <a href="#conteudo" class="font-mono text-ink">/rogfarias-dev</a>
         <ul
-          class="order-last flex w-full justify-center gap-7 pb-1 text-sm text-muted md:order-none md:w-auto md:pb-0"
+          class="order-last flex w-full justify-center gap-7 pb-1 text-lg text-muted md:order-none md:w-auto md:pb-0"
         >
           <li>
             <button
@@ -119,14 +125,13 @@
         </ul>
         <a
           href="#contato"
-          class="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper hover:opacity-85"
+          class="rounded-md bg-ink px-3.5 py-1.5 text-sm font-semibold text-paper hover:opacity-85"
           >Fale comigo <span aria-hidden="true">»</span></a
         >
       </nav>
-
       <div id="mega" hidden class="absolute inset-x-3 top-full pt-2">
         <div
-          class="mx-auto max-h-[65vh] max-w-4xl overflow-y-auto rounded-3xl border border-line bg-[#0e1714] p-3 shadow-2xl shadow-black/60"
+          class="mx-auto max-h-[65vh] max-w-4xl overflow-y-auto rounded-3xl border border-line bg-[#151517] p-3 shadow-2xl shadow-black/60"
         >
           <ul id="mega-cards" class="grid gap-3 md:grid-cols-3"></ul>
           <a href="#projetos" class="mt-3 block text-center text-sm text-accent"
@@ -152,13 +157,13 @@
             />
             Roger.
           </span>
-          <span class="mt-2 block text-balance">
-            Construo
+          <span class="mt-2 block text-balance"
+            >Construo
             <span class="font-cursive text-[1.25em] leading-none"
               >interfaces</span
             >
-            e automações.
-          </span>
+            e automações.</span
+          >
         </h1>
         <p
           class="mx-auto mt-6 max-w-[52rem] text-balance text-base leading-relaxed text-muted sm:text-lg"
@@ -180,7 +185,6 @@
           >
         </div>
         <p class="mt-8 text-sm text-muted">Aberto a vagas remotas no Brasil.</p>
-
         <ul
           id="stacks"
           aria-label="Tecnologias que uso"
@@ -191,7 +195,7 @@
       <section
         id="projetos"
         aria-labelledby="t-projetos"
-        class="scroll-mt-16 border-y border-line py-20"
+        class="scroll-mt-20 bg-linear-to-b from-transparent via-[#161618] via-40% to-paper py-20"
       >
         <div class="mx-auto max-w-6xl px-5">
           <div class="flex items-end justify-between gap-4">
@@ -230,54 +234,56 @@
       <section
         id="sobre"
         aria-labelledby="t-sobre"
-        class="mx-auto grid max-w-6xl scroll-mt-16 gap-12 px-5 py-24 md:grid-cols-2"
+        class="mx-auto max-w-6xl scroll-mt-24 px-5 py-24"
       >
-        <div>
-          <h2 id="t-sobre" class="font-display text-5xl">Sobre</h2>
-          <p class="mt-6 max-w-prose text-lg leading-relaxed">
-            Meu foco é front-end e automação de processos: triagem de
-            atendimento, painéis no lugar de planilhas e conexões entre APIs.
-          </p>
-          <p class="mt-4 max-w-prose leading-relaxed text-muted">
-            Gosto de documentar o que construo e de entender o impacto do código
-            na operação.
-          </p>
-          <h3 class="mt-10 font-display text-2xl">Formação</h3>
-          <p class="mt-2 text-muted">
-            Curso de JavaScript na EBAC, em andamento.
-          </p>
+        <div class="grid gap-10 md:grid-cols-2 md:gap-16">
+          <h2
+            id="t-sobre"
+            class="relative max-w-md text-4xl font-semibold leading-tight tracking-tight sm:text-5xl"
+          >
+            Da ideia ao código, aprendendo a cada projeto.
+          </h2>
+          <div class="space-y-4 leading-relaxed text-muted">
+            <p>
+              <strong class="font-semibold text-ink">Sou o Roger</strong>,
+              desenvolvedor web em formação, com foco em front-end e automação
+              de processos: triagem de atendimento, painéis no lugar de
+              planilhas e conexões entre APIs.
+            </p>
+            <p>
+              Gosto de documentar o que construo e de entender o impacto do
+              código na operação. Hoje faço o curso de JavaScript da EBAC.
+            </p>
+          </div>
         </div>
-        <div>
-          <h3 class="font-display text-2xl">
-            O que uso nos estudos e projetos
-          </h3>
-          <dl class="mt-4 divide-y divide-line border-y border-line">
-            <div class="py-4">
-              <dt class="font-semibold">Interfaces</dt>
-              <dd class="mt-1 text-muted">
-                HTML, CSS, JavaScript, TypeScript, React
-              </dd>
-            </div>
-            <div class="py-4">
-              <dt class="font-semibold">Automação</dt>
-              <dd class="mt-1 text-muted">n8n, fluxos com IA, webhooks</dd>
-            </div>
-            <div class="py-4">
-              <dt class="font-semibold">Back-end e dados</dt>
-              <dd class="mt-1 text-muted">Node.js, APIs, bancos de dados</dd>
-            </div>
-            <div class="py-4">
-              <dt class="font-semibold">Versionamento</dt>
-              <dd class="mt-1 text-muted">Git e GitHub</dd>
-            </div>
-          </dl>
-        </div>
+        <dl
+          class="mt-16 grid gap-6 border-t border-line pt-8 text-sm sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <div>
+            <dt class="font-semibold">Interfaces</dt>
+            <dd class="mt-1 text-muted">
+              HTML, CSS, JavaScript, TypeScript, React
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Automação</dt>
+            <dd class="mt-1 text-muted">n8n, fluxos com IA, webhooks</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Back-end e dados</dt>
+            <dd class="mt-1 text-muted">Node.js, APIs, bancos de dados</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Versionamento</dt>
+            <dd class="mt-1 text-muted">Git e GitHub</dd>
+          </div>
+        </dl>
       </section>
 
       <section
         id="contato"
         aria-labelledby="t-contato"
-        class="scroll-mt-16 border-t border-line px-5 py-24 text-center"
+        class="scroll-mt-24 border-t border-line px-5 py-24 text-center"
       >
         <h2 id="t-contato" class="font-display text-5xl">Vamos conversar?</h2>
         <a
@@ -307,20 +313,6 @@
     </footer>
 
     <script>
-      const artes = [
-        `<div class="w-32 space-y-2"><div class="mx-auto size-7 rounded-full bg-accent"></div><div class="h-4 rounded-full bg-white/20"></div><div class="h-4 rounded-full bg-white/10"></div></div>`,
-        `<div class="space-y-2 text-sm"><p><span class="text-accent">♥</span> Missão cumprida</p><p class="text-muted">○ Próxima missão</p></div>`,
-        `<div class="flex gap-1.5 font-display text-2xl">${["S", "P", "?", "L", "L"].map((l) => `<span class="glass grid size-9 place-items-center rounded-lg">${l}</span>`).join("")}</div>`,
-      ];
-
-      const stacks = [
-        ["React", "react"],
-        ["TypeScript", "typescript"],
-        ["n8n", "n8n"],
-        ["Tailwind", "tailwindcss"],
-        ["Node.js", "nodedotjs"],
-      ];
-
       const projetos = [
         {
           nome: "Dumpli",
@@ -349,41 +341,51 @@
         },
       ];
 
+      const artes = [
+        `<div class="w-32 space-y-2"><div class="mx-auto size-7 rounded-full bg-accent"></div><div class="h-4 rounded-full bg-white/20"></div><div class="h-4 rounded-full bg-white/10"></div></div>`,
+        `<div class="space-y-2 text-sm"><p><span class="text-accent">♥</span> Missão cumprida</p><p class="text-muted">○ Próxima missão</p></div>`,
+        `<div class="flex gap-1.5 font-display text-2xl">${["S", "P", "?", "L", "L"].map((l) => `<span class="glass grid size-9 place-items-center rounded-lg">${l}</span>`).join("")}</div>`,
+      ];
+
+      const stacks = [
+        ["React", "react"],
+        ["TypeScript", "typescript"],
+        ["n8n", "n8n"],
+        ["Tailwind", "tailwindcss"],
+        ["Node.js", "nodedotjs"],
+      ];
+
       const lista = document.getElementById("lista-projetos");
       const corte = "[clip-path:polygon(18%_0,100%_0,82%_100%,0_100%)]";
 
       lista.innerHTML = projetos
         .map(
           ({ nome, texto, imagem, url }) => `
-            <li class="w-[72vw] max-w-72 shrink-0 snap-start">
-              <div class="aspect-[10/16] bg-gradient-to-b from-white/35 via-white/10 to-accent/40 p-px ${corte}">
-                <div class="size-full overflow-hidden bg-[#14211d] ${corte}">
-                  ${imagem ? `<img src="${imagem}" alt="Tela do projeto ${nome}" loading="lazy" class="size-full object-cover">` : ""}
-                </div>
-              </div>
-              <h3 class="mt-4 font-display text-2xl">${nome}</h3>
-              <p class="mt-1 text-sm leading-relaxed text-muted">${texto}</p>
-              ${url ? `<a href="${url}" class="mt-3 inline-block text-sm font-semibold text-accent underline underline-offset-4">Ver código<span class="sr-only"> de ${nome}</span></a>` : ""}
-            </li>`,
+      <li class="w-[72vw] max-w-72 shrink-0 snap-start">
+        <div class="aspect-[10/16] bg-gradient-to-b from-[#e0e0e0] to-transparent p-px ${corte}">
+          <div class="size-full overflow-hidden bg-[#111113] ${corte}">
+            ${imagem ? `<img src="${imagem}" alt="Tela do projeto ${nome}" loading="lazy" class="size-full object-cover">` : ""}
+          </div>
+        </div>
+        <h3 class="mt-4 font-display text-2xl">${nome}</h3>
+        <p class="mt-1 text-sm leading-relaxed text-muted">${texto}</p>
+        ${url ? `<a href="${url}" class="mt-3 inline-block text-sm font-semibold text-accent underline underline-offset-4">Ver código<span class="sr-only"> de ${nome}</span></a>` : ""}
+      </li>`,
         )
         .join("");
 
-      document.querySelectorAll("[data-dir]").forEach((botao) => {
-        botao.addEventListener("click", () => {
+      document.querySelectorAll("[data-dir]").forEach((b) =>
+        b.addEventListener("click", () =>
           lista.scrollBy({
-            left: botao.dataset.dir * lista.firstElementChild.offsetWidth,
-          });
-        });
-      });
+            left: b.dataset.dir * lista.firstElementChild.offsetWidth,
+          }),
+        ),
+      );
 
       document.getElementById("stacks").innerHTML = stacks
         .map(([nome, slug]) => {
           const icone = `url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/${slug}.svg) center / contain no-repeat`;
-          return `
-            <li class="flex items-center gap-2">
-              <span aria-hidden="true" class="size-4 bg-current" style="mask: ${icone}"></span>
-              ${nome}
-            </li>`;
+          return `<li class="flex items-center gap-2"><span aria-hidden="true" class="size-4 bg-current" style="mask: ${icone}"></span>${nome}</li>`;
         })
         .join("");
 
@@ -391,13 +393,13 @@
         .slice(0, 3)
         .map(
           ({ nome, texto, url }, i) => `
-            <li>
-              <a href="${url || "#projetos"}" class="glass block h-full rounded-2xl p-4 hover:border-accent/50">
-                <span class="block font-semibold">${nome}</span>
-                <span class="mt-1 block text-sm text-muted">${texto}</span>
-                <span aria-hidden="true" class="mt-4 hidden h-28 place-items-center md:grid">${artes[i]}</span>
-              </a>
-            </li>`,
+      <li>
+        <a href="${url || "#projetos"}" class="glass block h-full rounded-2xl p-4 hover:border-accent/50">
+          <span class="block font-semibold">${nome}</span>
+          <span class="mt-1 block text-sm text-muted">${texto}</span>
+          <span aria-hidden="true" class="mt-4 hidden h-28 place-items-center md:grid">${artes[i]}</span>
+        </a>
+      </li>`,
         )
         .join("");
 
@@ -426,7 +428,6 @@
         );
         link.addEventListener("focus", () => menu(false));
       });
-
       topo.addEventListener("pointerenter", () => clearTimeout(espera));
       topo.addEventListener("pointerleave", (e) => {
         if (e.pointerType === "mouse") espera = setTimeout(menu, 200, false);
@@ -447,6 +448,11 @@
         menu(false);
         botaoMenu.focus();
       });
+
+      const marcarRolagem = () =>
+        topo.classList.toggle("rolou", window.scrollY > 8);
+      window.addEventListener("scroll", marcarRolagem, { passive: true });
+      marcarRolagem();
     </script>
   </body>
 </html>
